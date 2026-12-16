@@ -1,0 +1,15 @@
+name: BlockChess
+version: 1.0.0
+main: de.chessplugin.BlockChess
+api-version: '1.21'
+author: OpenAI
+description: Two-player voxel chess with legal move markers
+commands:
+  chess:
+    description: Create and play a block chess game
+    usage: /chess <create|join|leave|reset>
+    aliases: [schach]
+permissions:
+  blockchess.admin:
+    default: op
+

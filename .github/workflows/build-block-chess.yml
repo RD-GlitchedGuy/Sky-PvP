@@ -1,0 +1,33 @@
+name: Build BlockChess Fabric client mod
+
+on:
+  push:
+    paths: ['fabric-chess/**', '.github/workflows/build-block-chess.yml']
+  pull_request:
+    paths: ['fabric-chess/**', '.github/workflows/build-block-chess.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: current
+      - name: Build BlockChess plugin
+        run: gradle -p fabric-chess build --no-daemon
+      - uses: actions/upload-artifact@v7
+        with:
+          name: BlockChess-Fabric-26.3
+          path: fabric-chess/build/libs/blockchess-client-*.jar
+          if-no-files-found: error
+          retention-days: 14
+
