@@ -44,7 +44,7 @@ public final class BlockChess extends JavaPlugin implements Listener, CommandExe
             T[] back={T.R,T.N,T.B,T.Q,T.K,T.B,T.N,T.R};for(int i=0;i<8;i++){board.put(new Pos(i,0),new Piece(back[i],C.W));board.put(new Pos(i,7),new Piece(back[i],C.B));}draw();
         }
         Block block(int x,int y,int z){return base.getWorld().getBlockAt(base.getBlockX()+1+x,base.getBlockY()+z,base.getBlockZ()+1+y);}
-        Material pieceMat(Piece p){return p.c==C.W?switch(p.t){case P->Material.QUARTZ;case N->Material.QUARTZ_STAIRS;case B->Material.QUARTZ_PILLAR;case R->Material.QUARTZ_BRICKS;case Q->Material.CHISELED_QUARTZ_BLOCK;case K->Material.QUARTZ_BLOCK;}:switch(p.t){case P->Material.DEEPSLATE;case N->Material.DEEPSLATE_STAIRS;case B->Material.POLISHED_DEEPSLATE;case R->Material.DEEPSLATE_BRICKS;case Q->Material.CHISELED_DEEPSLATE;case K->Material.DEEPSLATE_TILES;};}
+        Material pieceMat(Piece p){return p.c==C.W?switch(p.t){case P->Material.QUARTZ;case N->Material.QUARTZ_STAIRS;case B->Material.QUARTZ_PILLAR;case R->Material.QUARTZ_BRICKS;case Q->Material.CHISELED_QUARTZ_BLOCK;case K->Material.QUARTZ_BLOCK;}:switch(p.t){case P->Material.DEEPSLATE;case N->Material.POLISHED_DEEPSLATE;case B->Material.POLISHED_DEEPSLATE;case R->Material.DEEPSLATE_BRICKS;case Q->Material.CHISELED_DEEPSLATE;case K->Material.DEEPSLATE_TILES;};}
         void draw(){for(int y=0;y<8;y++)for(int x=0;x<8;x++){Block body=block(x,y,1),top=block(x,y,2);set(body,Material.AIR);set(top,Material.AIR);Piece p=board.get(new Pos(x,y));if(p!=null){set(body,pieceMat(p));if(p.t==T.K||p.t==T.Q)set(top,p.c==C.W?Material.GOLD_BLOCK:Material.COPPER_BLOCK);}}
             for(Pos p:markers)set(block(p.x,p.y,1),board.containsKey(p)?Material.REDSTONE_BLOCK:Material.EMERALD_BLOCK);
         }
