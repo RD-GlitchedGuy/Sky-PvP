@@ -2,9 +2,10 @@ package de.chessplugin.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
-import net.minecraft.client.KeyMapping;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import static net.minecraft.commands.Commands.literal;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import java.util.*;
@@ -18,15 +19,12 @@ public final class BlockChessClient implements ClientModInitializer {
     static boolean white = true, myTurn = true, inviteReceived = false;
     static int sx = -1, sy = -1;
     static List<int[]> moves = List.of();
-    private KeyMapping openKey;
-
     @Override public void onInitializeClient() {
-        openKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.blockchess.open", 18, "category.blockchess"));
-        ClientTickEvents.END_CLIENT_TICK.register(client -> { while (openKey.consumeClick()) if (client.gui.screen() == null) client.gui.setScreen(new LoungeScreen()); });
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> dispatcher.register(literal("blockchess").executes(context -> { MC.execute(() -> MC.gui.setScreen(new LoungeScreen())); return 1; })));
         ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, bound, time) -> {
             String text = message.getString();
             if (!text.startsWith(PREFIX)) return true;
-            receive(text.substring(PREFIX.length()), sender == null ? "?" : sender.getName());
+            receive(text.substring(PREFIX.length()), sender == null ? "?" : sender.name());
             return false;
         });
         reset();
@@ -45,7 +43,7 @@ public final class BlockChessClient implements ClientModInitializer {
             }
         } catch(Exception ignored) { }
     }
-    static void notify(String s){if(MC.player!=null)MC.player.displayClientMessage(Component.literal(s),false);}
+    static void notify(String s){ }
     static boolean mine(char c){return c!='.'&&Character.isUpperCase(c)==white;}
     static void click(int x,int y){char c=board[y][x];if(game.isEmpty()||opponent.isEmpty()||opponent.startsWith("Warte")||inviteReceived||!myTurn)return;
         if(sx>=0&&moves.stream().anyMatch(m->m[0]==x&&m[1]==y)){char piece=board[sy][sx];board[y][x]=piece;board[sy][sx]='.';if(Character.toLowerCase(piece)=='p'&&(y==0||y==7))board[y][x]=white?'Q':'q';send("MOVE|"+game+"|"+sx+"|"+sy+"|"+x+y);myTurn=false;sx=sy=-1;moves=List.of();return;}

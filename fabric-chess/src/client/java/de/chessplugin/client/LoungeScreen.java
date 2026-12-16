@@ -2,6 +2,7 @@ package de.chessplugin.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.network.chat.Component;
@@ -45,7 +46,7 @@ public final class LoungeScreen extends Screen {
     private void button(GuiGraphicsExtractor g,int x,int y,int w,int h,String s,int bg,int fg){g.fill(x,y,x+w,y+h,bg);center(g,s,x+w/2,y+(h-font.lineHeight)/2,fg);}
     private void txt(GuiGraphicsExtractor g,String s,int x,int y,int c){g.text(font,s,x,y,c);}
     private void center(GuiGraphicsExtractor g,String s,int x,int y,int c){g.text(font,s,x-font.width(s)/2,y,c);}
-    @Override public boolean mouseClicked(double mx,double my,int button){if(button!=0)return super.mouseClicked(mx,my,button);int w=width,h=height;
+    @Override public boolean mouseClicked(MouseButtonEvent event,boolean doubleClick){double mx=event.x(),my=event.y();if(event.button()!=1)return super.mouseClicked(event,doubleClick);int w=width,h=height;
         if(BlockChessClient.game.isEmpty()){int px=(w-360)/2,py=h/2-92;if(mx>=px+24&&mx<=px+336&&my>=py+72&&my<=py+106){BlockChessClient.invite();}}
         else{int cell=Math.max(28,Math.min(48,Math.min((h-120)/8,(w-330)/8))),bx=(w-280-8*cell)/2,by=(h-8*cell)/2;int x=(int)(mx-bx)/cell,y=(int)(my-by)/cell;if(mx>=bx&&mx<bx+8*cell&&my>=by&&my<by+8*cell)BlockChessClient.click(x,y);
             int rx=bx+8*cell+22,ry=by+16;if(mx>=rx&&mx<=rx+230&&my>=ry+158&&my<=ry+188){if(BlockChessClient.inviteReceived)BlockChessClient.accept();else{BlockChessClient.game="";BlockChessClient.opponent="";}}}
