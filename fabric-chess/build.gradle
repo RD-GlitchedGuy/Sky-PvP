@@ -1,4 +1,4 @@
-plugins { id 'net.fabricmc.fabric-loom' }
+plugins { id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT' }
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
