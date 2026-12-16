@@ -1,10 +1,10 @@
-name: Build BlockChess
+name: Build BlockChess Fabric client mod
 
 on:
   push:
-    paths: ['paper-chess/**', '.github/workflows/build-block-chess.yml']
+    paths: ['fabric-chess/**', '.github/workflows/build-block-chess.yml']
   pull_request:
-    paths: ['paper-chess/**', '.github/workflows/build-block-chess.yml']
+    paths: ['fabric-chess/**', '.github/workflows/build-block-chess.yml']
   workflow_dispatch:
 
 permissions:
@@ -23,11 +23,11 @@ jobs:
         with:
           gradle-version: current
       - name: Build BlockChess plugin
-        run: gradle -p paper-chess build --no-daemon
+        run: gradle -p fabric-chess build --no-daemon
       - uses: actions/upload-artifact@v7
         with:
-          name: BlockChess-JAR
-          path: paper-chess/build/libs/BlockChess-*.jar
+          name: BlockChess-Fabric-26.3
+          path: fabric-chess/build/libs/blockchess-client-*.jar
           if-no-files-found: error
           retention-days: 14
 

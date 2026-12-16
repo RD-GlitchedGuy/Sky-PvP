@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "blockchess",
+  "version": "${version}",
+  "name": "BlockChess",
+  "description": "A polished client-side multiplayer chess lounge for Minecraft 26.3.",
+  "environment": "client",
+  "entrypoints": { "client": ["de.chessplugin.client.BlockChessClient"] },
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "26.3", "java": ">=25", "fabric-api": "*" }
+}
+
